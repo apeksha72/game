@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RPS Circle Buttons</title>
+<style>
+  body{
+    font-family:Arial;
+    text-align:center;
+    background:#f2f6ff;
+  }
+
+  h2{ margin-top:20px; font-size:26px; }
+
+  #scoreBox{
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+    padding:10px;
+    width:240px;
+    margin:auto;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px #cbd3e1;
+  }
+
+  .btn{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#dce6ff;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    margin:20px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    border:3px solid #8aa4ff;
+  }
+
+  .btn:hover{
+    background:#8aa4ff;
+    color:white;
+    transform:scale(1.1);
+  }
+
+  #result{
+    font-size:22px;
+    margin-top:20px;
+    font-weight:bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Stone Paper Scissors</h2>
+
+<div id="scoreBox">
+  You: <span id="u">0</span> |
+  Computer: <span id="c">0</span>
+</div>
+
+<div>
+  <div class="btn" onclick="play('stone')">Stone</div>
+  <div class="btn" onclick="play('paper')">Paper</div>
+  <div class="btn" onclick="play('scissors')">Scissors</div>
+</div>
+
+<p id="result"></p>
+
+<script>
+let userScore = 0;
+let compScore = 0;
+
+// Random message generators
+const drawMsg = [
+  "Draw! Both same 😄",
+  "Same choice! Try again.",
+  "Great minds think alike!",
+  "Nobody wins this round!",
+  "Tie! You matched the computer."
+];
+
+const winMsg = [
+  "You WIN! 🎉",
+  "Nice move! You beat the computer.",
+  "Great job, you won this one!",
+  "You outsmarted the computer!",
+  "Victory is yours!"
+];
+
+const loseMsg = [
+  "You LOST! 😢",
+  "Computer wins this round.",
+  "Better luck next time!",
+  "Oops! Computer beat you.",
+  "Try again, don’t give up!"
+];
+
+// Intermediate logic
+function decideWinner(user, comp){
+  if(user === comp) return "draw";
+
+  const wins = {
+    stone: "scissors",
+    paper: "stone",
+    scissors: "paper"
+  };
+
+  return wins[user] === comp ? "win" : "lose";
+}
+
+function play(userChoice){
+  const choices = ["stone","paper","scissors"];
+  let compChoice = choices[Math.floor(Math.random()*3)];
+
+  let outcome = decideWinner(userChoice, compChoice);
+
+  let txt = `You: ${userChoice} <br> Computer: ${compChoice} <br>`;
+
+  // Select random message for result
+  if(outcome === "win"){
+    txt += "<b>" + winMsg[Math.floor(Math.random()*winMsg.length)] + "</b>";
+    userScore++;
+  }
+  else if(outcome === "lose"){
+    txt += "<b>" + loseMsg[Math.floor(Math.random()*loseMsg.length)] + "</b>";
+    compScore++;
+  }
+  else{
+    txt += "<b>" + drawMsg[Math.floor(Math.random()*drawMsg.length)] + "</b>";
+  }
+
+  document.getElementById("u").innerText = userScore;
+  document.getElementById("c").innerText = compScore;
+  document.getElementById("result").innerHTML = txt;
+}
+</script>
+
+</body>
+</html>
